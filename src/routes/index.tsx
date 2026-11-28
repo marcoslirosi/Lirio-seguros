@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CompanySection } from "@/components/company-section";
 import { corporate } from "@/lib/corporate";
-import { lalasLines, promiseLines } from "@/lib/product-catalog";
+import { duffyLines, lalasLines, promiseLines } from "@/lib/product-catalog";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Check, Mail, Phone } from "lucide-react";
 import heroEtapaBebeAsset from "@/assets/hero-etapa-bebe.png.asset.json";
@@ -10,10 +10,6 @@ import heroEtapaAdultosAsset from "@/assets/hero-etapa-adultos.jpg.asset.json";
 import heroEtapaMujeresAsset from "@/assets/hero-etapa-mujeres.jpg.asset.json";
 import duffyLogo from "@/assets/duffy-logo.png.asset.json";
 import zanhangLogo from "@/assets/zanhang-logo.png.asset.json";
-import cottonPackAsset from "@/assets/duffy-cotton-pack.png.asset.json";
-import premiumPackAsset from "@/assets/duffy-premium-pack.png.asset.json";
-import juniorPackAsset from "@/assets/duffy-junior-pack.png.asset.json";
-import wipesPlasticAsset from "@/assets/duffy-wipes-plastic.png.asset.json";
 import wipesFlexAsset from "@/assets/duffy-wipes-flex.png.asset.json";
 import wipesHardAsset from "@/assets/duffy-wipes-hard.png.asset.json";
 import duffyBrandAsset from "@/assets/duffy-brand.png.asset.json";
@@ -23,10 +19,6 @@ import lalasBrandAsset from "@/assets/lalas-brand-v2.png.asset.json";
 const heroEtapaBebe = heroEtapaBebeAsset.url;
 const heroEtapaAdultos = heroEtapaAdultosAsset.url;
 const heroEtapaMujeres = heroEtapaMujeresAsset.url;
-const cottonPack = cottonPackAsset.url;
-const premiumPack = premiumPackAsset.url;
-const juniorPack = juniorPackAsset.url;
-const wipesPlastic = wipesPlasticAsset.url;
 const wipesFlex = wipesFlexAsset.url;
 const wipesHard = wipesHardAsset.url;
 const duffyBrand = duffyBrandAsset.url;
@@ -105,41 +97,6 @@ const brands = [
     text: "text-white",
     href: "#lalas",
     ml: ML.lalas,
-  },
-];
-
-const duffyProducts = [
-  {
-    img: cottonPack,
-    alt: "Pañales Duffy Cotton",
-    name: "Duffy Cotton",
-    note: "P · M · G · XG · XXG",
-    bg: "bg-white",
-    ml: ML.cotton,
-  },
-  {
-    img: premiumPack,
-    alt: "Pañales Duffy Premium Cotton",
-    name: "Duffy Premium Cotton",
-    note: "Hiperpack · P a XXG",
-    bg: "bg-white",
-    ml: ML.premium,
-  },
-  {
-    img: juniorPack,
-    alt: "Pañales Duffy Junior",
-    name: "Duffy Junior",
-    note: "XXXG · +18 kg",
-    bg: "bg-white",
-    ml: ML.junior,
-  },
-  {
-    img: wipesPlastic,
-    alt: "Toallitas húmedas Duffy tapa plástica",
-    name: "Toallitas Húmedas",
-    note: "Tapa plástica · x48",
-    bg: "bg-white",
-    ml: ML.toallitas,
   },
 ];
 
@@ -481,15 +438,7 @@ function Index() {
         id="duffy"
         className="relative scroll-mt-24 overflow-hidden bg-duffy-yellow"
       >
-        <div
-          aria-hidden
-          className="zan-float-slow pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-white/45 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="zan-float pointer-events-none absolute -right-20 bottom-8 h-80 w-80 rounded-full bg-duffy-plum/20 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <img
               src={duffyLogo.url}
@@ -498,48 +447,68 @@ function Index() {
               height={360}
               className="h-14 w-auto sm:h-16"
             />
-            <span className="rounded-full bg-duffy-plum px-5 py-2 text-sm font-bold text-white">
-              Tecnología japonesa N°1
+            <span className="text-sm font-bold text-foreground">
+              Pañales infantiles & higiene diaria
             </span>
           </div>
           <p className="mt-8 font-script text-3xl text-duffy-plum sm:text-4xl">
             del primer upa a correr libres
           </p>
-          <h2 className="mt-1 font-display text-4xl font-black tracking-tight text-zinc-900 sm:text-5xl">
-            Nuestros pañales
+          <h2 className="mt-1 font-display text-4xl font-black text-foreground sm:text-5xl">
+            Una familia, distintas líneas de cuidado.
           </h2>
-          <p className="mt-3 max-w-xl text-zinc-800">
-            Tres líneas para acompañar cada etapa, del recién nacido al que ya
-            corre libre. Y toallitas húmedas para la limpieza de cada día.
+          <p className="mt-4 max-w-2xl leading-relaxed text-foreground">
+            Cotton, Premium Cotton y Junior: tres líneas de pañales con sus propias
+            características y presentaciones. Las toallitas húmedas completan el
+            cuidado de cada día.
           </p>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {duffyProducts.map((p, i) => (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {duffyLines.map((p, i) => (
               <Reveal key={p.name} delay={i * 120} className="h-full">
-                <article className="group flex flex-col overflow-hidden rounded-[36px] bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-                  <div
-                    className={`flex h-52 items-center justify-center overflow-hidden px-5 ${p.bg}`}
-                  >
+                <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border-t-4 bg-card text-card-foreground transition-transform duration-300 motion-safe:hover:-translate-y-1 ${p.accent}`}>
+                  <div className={`px-5 pt-5 ${p.tone}`}>
+                    <p className="text-xs font-bold uppercase text-foreground">{p.category}</p>
+                    <h3 className="mt-1 min-h-14 font-display text-2xl font-black leading-tight text-foreground">{p.name}</h3>
+                    <div className="flex h-44 items-center justify-center pb-3">
                     <img
-                      src={p.img}
+                      src={p.image}
                       alt={p.alt}
-                      className="max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.07]"
+                      width={1200}
+                      height={900}
+                      className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105"
                     />
+                    </div>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-xl font-black leading-tight text-zinc-900">
-                      {p.name}
-                    </h3>
-                    <p className="mt-1 mb-5 text-xs font-bold uppercase tracking-wide text-duffy-plum">
-                      {p.note}
-                    </p>
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="min-h-24 text-sm leading-relaxed">{p.description}</p>
+                    <ul className="mt-4 space-y-2">
+                      {p.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm">
+                          <Check aria-hidden className={`mt-0.5 size-4 shrink-0 ${p.iconTone}`} />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-6">
+                      <p className="text-xs font-bold uppercase">{p.purchaseKey === "toallitas" ? "Presentación" : "Talles disponibles"}</p>
+                      <div className="mt-2 flex min-h-8 flex-wrap gap-1.5">
+                        {p.sizes.map((size) => <span key={size} className="inline-flex items-center rounded-md border border-border px-2 py-1 text-xs font-bold">{size}</span>)}
+                      </div>
+                      <div className="mt-4 min-h-16 border-t border-border pt-3">
+                        <p className="text-xs font-bold leading-relaxed">{p.format}</p>
+                        <p className="mt-1 text-xs leading-relaxed">{p.detail}</p>
+                      </div>
+                    </div>
+                    <Button asChild className="mt-4 min-h-11 w-full rounded-full bg-duffy-plum text-primary-foreground hover:bg-duffy-plum/90 focus-visible:ring-duffy-plum">
                     <a
-                      href={p.ml}
+                      href={ML[p.purchaseKey]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-duffy-plum px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-duffy-plum/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-plum focus-visible:ring-offset-2"
+                      aria-label={`Comprar Duffy ${p.name} en Mercado Libre`}
                     >
-                      Comprar <span aria-hidden>→</span>
+                      Comprar <ArrowUpRight aria-hidden />
                     </a>
+                    </Button>
                   </div>
                 </article>
               </Reveal>
