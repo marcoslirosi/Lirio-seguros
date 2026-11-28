@@ -158,13 +158,6 @@ const wipes = [
   },
 ];
 
-const features = [
-  { title: "12 h", sub: "Súper seco" },
-  { title: "N°1", sub: "Tecnología japonesa" },
-  { title: "100%", sub: "Toque algodón" },
-  { title: "0%", sub: "Alcohol en toallitas" },
-];
-
 const retailers = [
   "Carrefour",
   "Makro",
@@ -482,33 +475,6 @@ function Index() {
           </div>
         </div>
       </section>
-
-      {/* Features ticker */}
-      <div className="overflow-hidden bg-zinc-900 py-5 text-white">
-        <div className="zan-marquee flex w-max items-center">
-          {[0, 1].map((dup) => (
-            <ul
-              key={dup}
-              aria-hidden={dup === 1}
-              className="flex items-center gap-10 pr-10"
-            >
-              {features.map((f) => (
-                <li key={f.sub} className="flex items-baseline gap-2">
-                  <span className="font-display text-2xl font-black text-duffy-yellow">
-                    {f.title}
-                  </span>
-                  <span className="whitespace-nowrap text-sm font-semibold uppercase tracking-wide">
-                    {f.sub}
-                  </span>
-                  <span aria-hidden className="ml-6 text-duffy-plum-soft">
-                    ✦
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
 
       {/* Duffy lineup */}
       <section
