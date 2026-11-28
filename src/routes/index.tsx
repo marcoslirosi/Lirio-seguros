@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CompanySection } from "@/components/company-section";
 import { corporate } from "@/lib/corporate";
+import { lalasLines, promiseLines } from "@/lib/product-catalog";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Check, Mail, Phone } from "lucide-react";
 import heroEtapaBebeAsset from "@/assets/hero-etapa-bebe.png.asset.json";
 import heroEtapaAdultosAsset from "@/assets/hero-etapa-adultos.jpg.asset.json";
 import heroEtapaMujeresAsset from "@/assets/hero-etapa-mujeres.jpg.asset.json";
@@ -62,6 +65,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: heroEtapaBebe },
+      { name: "twitter:image", content: heroEtapaBebe },
     ],
   }),
   component: Index,
@@ -578,12 +583,13 @@ function Index() {
       </section>
 
       {/* Promise — adult diapers */}
-      <article
+      <section
         id="promise"
-        className="mx-auto max-w-7xl scroll-mt-24 px-6 lg:px-12"
+        aria-label="Promise: pañales para adultos"
+        className="scroll-mt-24 bg-promise text-primary-foreground"
       >
         <Reveal>
-        <div className="overflow-hidden rounded-[36px] bg-promise p-8 text-white shadow-sm sm:p-12">
+        <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
           <p className="font-script text-3xl opacity-90">
             protección en cada momento
           </p>
@@ -599,40 +605,33 @@ function Index() {
             para dar comodidad, seguridad y discreción todos los días, de día
             y de noche.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {[
-              "Máxima absorción",
-              "Ajuste suave y discreto",
-              "Uso diurno y nocturno",
-              "Cintura elástica",
-            ].map((c) => (
-              <li
-                key={c}
-                className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur-sm"
-              >
-                {c}
-              </li>
+          <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
+            {promiseLines.map((line) => (
+              <div key={line.name}>
+                <h3 className="font-display text-2xl font-black">{line.name}</h3>
+                <ul className="mt-4 space-y-3">
+                  {line.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-duffy-yellow" />{feature}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-          <a
-            href={ML.promise}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-promise transition-all hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-promise"
-          >
-            Ver Promise en Mercado Libre <span aria-hidden>→</span>
-          </a>
+          </div>
+          <Button asChild className="mt-8 h-auto min-h-11 whitespace-normal rounded-full bg-card px-7 py-3 text-promise hover:bg-card/90">
+            <a href={ML.promise} target="_blank" rel="noopener noreferrer">Ver Promise en Mercado Libre <ArrowUpRight aria-hidden /></a>
+          </Button>
         </div>
         </Reveal>
-      </article>
+      </section>
 
       {/* Lalas — feminine care */}
-      <article
+      <section
         id="lalas"
-        className="mx-auto max-w-7xl scroll-mt-24 px-6 pt-6 lg:px-12"
+        aria-label="Lalas: toallas femeninas"
+        className="scroll-mt-24 bg-lalas text-primary-foreground"
       >
         <Reveal>
-        <div className="overflow-hidden rounded-[36px] bg-lalas p-8 text-white shadow-sm sm:p-12">
+        <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
           <p className="font-script text-3xl opacity-90">
             suavidad todos los días
           </p>
@@ -644,36 +643,29 @@ function Index() {
             className="mt-2 h-20 w-auto sm:h-24"
           />
           <p className="mt-4 max-w-2xl text-lg leading-relaxed opacity-95">
-            Higiene femenina ultra suave: toallas y toallitas femeninas con
+            Higiene femenina ultra suave: toallas femeninas con
             protección confiable y confort delicado para acompañar cada día
             del mes.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {[
-              "Ultra suaves",
-              "Protección confiable",
-              "Confort delicado",
-              "Para cada día del mes",
-            ].map((c) => (
-              <li
-                key={c}
-                className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur-sm"
-              >
-                {c}
-              </li>
+          <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
+            {lalasLines.map((line) => (
+              <div key={line.name}>
+                <p className="font-display text-4xl font-black text-duffy-yellow">{line.lengthCm}<span className="ml-2 text-lg">cm</span></p>
+                <h3 className="mt-2 font-display text-2xl font-black">{line.name}</h3>
+                <ul className="mt-4 space-y-3">
+                  {line.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-duffy-yellow" />{feature}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-          <a
-            href={ML.lalas}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-lalas transition-all hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lalas"
-          >
-            Ver Lalas en Mercado Libre <span aria-hidden>→</span>
-          </a>
+          </div>
+          <Button asChild className="mt-8 h-auto min-h-11 whitespace-normal rounded-full bg-card px-7 py-3 text-lalas hover:bg-card/90">
+            <a href={ML.lalas} target="_blank" rel="noopener noreferrer">Ver Lalas en Mercado Libre <ArrowUpRight aria-hidden /></a>
+          </Button>
         </div>
         </Reveal>
-      </article>
+      </section>
 
       {/* Wipes */}
       <section id="toallitas" className="scroll-mt-24">
@@ -785,13 +777,10 @@ function Index() {
                   Sumate a la red de comercios, pañaleras y distribuidores que
                   trabajan con Duffy, Lalas y Promise en todo el país.
                 </p>
-                <a
-                  href="mailto:ventas@zanhang.com.ar?subject=Quiero%20vender%20productos%20Zanhang"
-                  className="mt-8 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-white px-7 py-3 font-display text-base font-black uppercase text-duffy-plum transition hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-duffy-yellow"
-                >
-                  Contactanos
-                  <span aria-hidden="true">↗</span>
-                </a>
+                <Button asChild className="mt-8 h-auto min-h-11 self-start rounded-full bg-card px-7 py-3 font-display text-base font-black uppercase text-duffy-plum hover:bg-card/90">
+                  <a href={`mailto:${corporate.contactEmail}?subject=Quiero%20vender%20productos%20Zanhang`}>Contactanos <ArrowUpRight aria-hidden /></a>
+                </Button>
+                <a href={corporate.contactPhoneHref} className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"><Phone aria-hidden className="size-4" />{corporate.contactPhone}</a>
                 <p className="mt-auto pt-8 font-script text-2xl text-duffy-yellow">
                   crezcamos juntos
                 </p>
@@ -877,6 +866,10 @@ function Index() {
             ))}
           </ul>
         </div>
+        <address className="mx-auto flex max-w-7xl flex-col gap-3 px-6 pb-8 not-italic sm:flex-row sm:flex-wrap sm:gap-x-8 lg:px-12">
+          <a href={`mailto:${corporate.contactEmail}`} className="inline-flex min-h-11 items-center gap-2 break-all text-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-yellow"><Mail aria-hidden className="size-4 shrink-0" />{corporate.contactEmail}</a>
+          <a href={corporate.contactPhoneHref} className="inline-flex min-h-11 items-center gap-2 text-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-yellow"><Phone aria-hidden className="size-4 shrink-0" />{corporate.contactPhone}</a>
+        </address>
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-6 pb-6 text-sm text-primary-foreground/80 lg:px-12">
           <p>Razón social: {corporate.legalName}</p>
           <p>CUIT: {corporate.taxId}</p>

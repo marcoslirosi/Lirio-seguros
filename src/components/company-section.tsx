@@ -1,4 +1,4 @@
-import { Factory, ScanLine, Truck } from "lucide-react";
+import { Factory, ScanLine, ShieldCheck, Truck } from "lucide-react";
 import { corporate } from "@/lib/corporate";
 import zanhangLogo from "@/assets/zanhang-logo.png.asset.json";
 import aerial from "@/assets/planta-aerea.webp.asset.json";
@@ -61,6 +61,13 @@ export function CompanySection() {
             </div>
           ))}
         </dl>
+        <div className="mt-8 flex items-start gap-4 border-t border-duffy-plum/20 pt-6">
+          <ShieldCheck aria-hidden className="mt-1 size-6 shrink-0 text-duffy-plum" />
+          <div>
+            <h3 className="font-display text-lg font-bold text-duffy-plum">Calidad y seguridad en cada etapa</h3>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/80">Trabajamos bajo el marco regulatorio de ANMAT para productos higiénicos descartables, con los registros sanitarios correspondientes a nuestro rubro y de acuerdo con la normativa sanitaria vigente.</p>
+          </div>
+        </div>
       </div>
     </section>
   );

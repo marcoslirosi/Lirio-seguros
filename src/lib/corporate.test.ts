@@ -12,4 +12,9 @@ describe("catalog corporate facts", () => {
   });
   test("catalog does not specify a capacity period", () => assert.equal(corporate.capacityPeriod, null));
   test("company tax identifier matches catalog", () => assert.equal(corporate.taxId, "30-71592069-3"));
+  test("contact email matches the institutional catalog", () => assert.equal(corporate.contactEmail, "servicioalcliente@zanhang.com.ar"));
+  test("official phone is dialable without changing its digits", () => {
+    assert.equal(corporate.contactPhone, "+54 11 3220 7888");
+    assert.equal(corporate.contactPhoneHref, "tel:+541132207888");
+  });
 });

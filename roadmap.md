@@ -5,3 +5,7 @@
 - [x] Separate Nosotros and industrial capacity into distinct visual sections and verify spacing and images.
 - [x] Blend company and capacity into one warm institutional section after brands/products.
 - [x] Move fiscal details to the footer and verify desktop/mobile presentation.
+- [x] Incorporate catalog-backed Lalas and Promise product details.
+- [x] Replace provisional contact with the catalog’s official email and phone.
+- [x] Add accurate ANMAT regulatory information without a certification seal or machinery brands.
+- [x] Verify product sections and contact links on desktop and mobile.

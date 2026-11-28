@@ -7,4 +7,7 @@ export const corporate = {
   capacityUnits: 108_000_000,
   capacityIsMinimum: true,
   capacityPeriod: null,
+  contactEmail: "servicioalcliente@zanhang.com.ar",
+  contactPhone: "+54 11 3220 7888",
+  contactPhoneHref: "tel:+541132207888",
 } as const;
