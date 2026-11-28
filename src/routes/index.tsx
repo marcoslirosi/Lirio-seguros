@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CompanySection } from "@/components/company-section";
+import { corporate } from "@/lib/corporate";
 import heroEtapaBebeAsset from "@/assets/hero-etapa-bebe.png.asset.json";
 import heroEtapaAdultosAsset from "@/assets/hero-etapa-adultos.jpg.asset.json";
 import heroEtapaMujeresAsset from "@/assets/hero-etapa-mujeres.jpg.asset.json";
@@ -381,8 +382,6 @@ function Index() {
         </div>
       </header>
 
-      <CompanySection />
-
       {/* Brands */}
       <section id="marcas" className="scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12 lg:py-28">
@@ -720,6 +719,10 @@ function Index() {
         </div>
       </section>
 
+      <Reveal>
+        <CompanySection />
+      </Reveal>
+
       {/* Where to buy */}
       <section
         id="donde-comprar"
@@ -846,7 +849,7 @@ function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-zinc-900 text-white">
+      <footer className="bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 py-14 sm:flex-row sm:items-center lg:px-12">
           <div>
             <p className="font-display text-3xl font-black uppercase">Zanhang</p>
@@ -876,7 +879,11 @@ function Index() {
             ))}
           </ul>
         </div>
-        <div className="border-t border-white/10 py-6 text-center text-xs text-white/50">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-6 pb-6 text-sm text-primary-foreground/80 lg:px-12">
+          <p>Razón social: {corporate.legalName}</p>
+          <p>CUIT: {corporate.taxId}</p>
+        </div>
+        <div className="border-t border-primary-foreground/10 py-6 text-center text-xs text-primary-foreground/70">
           © {new Date().getFullYear()} Zanhang S.A. — Todos los derechos
           reservados.
         </div>
