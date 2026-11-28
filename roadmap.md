@@ -13,3 +13,4 @@
 - [x] Integrate the packages into their corresponding product lines and verify desktop/mobile rendering.
 - [x] Differentiate Duffy product lines with catalog-backed details and a refined presentation.
 - [x] Verify Duffy images, line details and purchase links on desktop and mobile.
+- [x] Compact Duffy and wipes presentations, adjust line names and show both wipes formats.

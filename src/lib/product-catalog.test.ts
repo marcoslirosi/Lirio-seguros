@@ -23,3 +23,7 @@ test("Junior has XXXG for over 18 kg and packs of 30 and 50", () => {
 test("Plastic lid wipes contain 48 units measuring 20 by 15 cm", () => {
   assert.deepEqual(duffyLines.find((line) => line.purchaseKey === "toallitas")?.sizes, ["48 unidades", "20 × 15 cm"]);
 });
+test("Duffy wipes are available with a flexible lid and Flip top", () => {
+  const wipes = duffyLines.find((line) => line.purchaseKey === "toallitas");
+  assert.deepEqual(wipes?.formats, ["Tapa flexible", "Flip top"]);
+});

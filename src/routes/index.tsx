@@ -110,8 +110,8 @@ const wipes = [
   {
     img: wipesHard,
     alt: "Toallitas húmedas Duffy tapa plástica",
-    name: "Tapa plástica",
-    desc: "Cierre hermético que mantiene la humedad por más tiempo.",
+    name: "Flip top",
+    desc: "Tapa plástica que protege la frescura.",
   },
 ];
 
@@ -438,7 +438,7 @@ function Index() {
         id="duffy"
         className="relative scroll-mt-24 overflow-hidden bg-duffy-yellow"
       >
-        <div className="relative mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-14">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <img
               src={duffyLogo.url}
@@ -451,25 +451,23 @@ function Index() {
               Pañales infantiles & higiene diaria
             </span>
           </div>
-          <p className="mt-8 font-script text-3xl text-duffy-plum sm:text-4xl">
+          <p className="mt-5 font-script text-3xl text-duffy-plum sm:text-4xl">
             del primer upa a correr libres
           </p>
           <h2 className="mt-1 font-display text-4xl font-black text-foreground sm:text-5xl">
             Una familia, distintas líneas de cuidado.
           </h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-foreground">
-            Cotton, Premium Cotton y Junior: tres líneas de pañales con sus propias
-            características y presentaciones. Las toallitas húmedas completan el
-            cuidado de cada día.
+          <p className="mt-3 max-w-2xl leading-relaxed text-foreground">
+            Cotton, Premium Cotton y Junior, más nuestras toallitas húmedas:
+            el cuidado que acompaña cada día.
           </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {duffyLines.map((p, i) => (
               <Reveal key={p.name} delay={i * 120} className="h-full">
                 <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border-t-4 bg-card text-card-foreground transition-transform duration-300 motion-safe:hover:-translate-y-1 ${p.accent}`}>
-                  <div className={`px-5 pt-5 ${p.tone}`}>
-                    <p className="text-xs font-bold uppercase text-foreground">{p.category}</p>
-                    <h3 className="mt-1 min-h-14 font-display text-2xl font-black leading-tight text-foreground">{p.name}</h3>
-                    <div className="flex h-44 items-center justify-center pb-3">
+                  <div className={`px-5 pt-4 ${p.tone}`}>
+                    <h3 className="min-h-14 font-display text-2xl font-black leading-tight text-foreground">{p.name}</h3>
+                    <div className="flex h-40 items-center justify-center pb-2">
                     <img
                       src={p.image}
                       alt={p.alt}
@@ -479,9 +477,9 @@ function Index() {
                     />
                     </div>
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <p className="min-h-24 text-sm leading-relaxed">{p.description}</p>
-                    <ul className="mt-4 space-y-2">
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="min-h-10 text-sm leading-relaxed">{p.description}</p>
+                    <ul className="mt-3 space-y-1.5">
                       {p.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-2 text-sm">
                           <Check aria-hidden className={`mt-0.5 size-4 shrink-0 ${p.iconTone}`} />
@@ -489,14 +487,13 @@ function Index() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-auto pt-6">
+                    <div className="mt-auto pt-4">
                       <p className="text-xs font-bold uppercase">{p.purchaseKey === "toallitas" ? "Presentación" : "Talles disponibles"}</p>
                       <div className="mt-2 flex min-h-8 flex-wrap gap-1.5">
                         {p.sizes.map((size) => <span key={size} className="inline-flex items-center rounded-md border border-border px-2 py-1 text-xs font-bold">{size}</span>)}
                       </div>
-                      <div className="mt-4 min-h-16 border-t border-border pt-3">
+                      <div className="mt-3 border-t border-border pt-2">
                         <p className="text-xs font-bold leading-relaxed">{p.format}</p>
-                        <p className="mt-1 text-xs leading-relaxed">{p.detail}</p>
                       </div>
                     </div>
                     <Button asChild className="mt-4 min-h-11 w-full rounded-full bg-duffy-plum text-primary-foreground hover:bg-duffy-plum/90 focus-visible:ring-duffy-plum">
@@ -504,7 +501,7 @@ function Index() {
                       href={ML[p.purchaseKey]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Comprar Duffy ${p.name} en Mercado Libre`}
+                      aria-label={`Comprar ${p.name} de Duffy en Mercado Libre`}
                     >
                       Comprar <ArrowUpRight aria-hidden />
                     </a>
@@ -613,46 +610,45 @@ function Index() {
       </section>
 
       {/* Wipes */}
-      <section id="toallitas" className="scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12 lg:py-28">
+      <section id="toallitas" className="scroll-mt-24 bg-duffy-orange-soft">
+        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-12">
           <Reveal>
-          <div className="overflow-hidden rounded-[36px] bg-duffy-orange-soft p-8 sm:p-12">
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.2fr]">
+            <div>
             <p className="font-script text-3xl text-duffy-plum">
               de pies a cabeza
             </p>
-            <h2 className="mt-2 font-display text-4xl font-black tracking-tight sm:text-5xl">
-              Toallitas Húmedas Duffy
+            <h2 className="mt-2 font-display text-3xl font-black sm:text-4xl">
+              Nuestras toallitas húmedas
             </h2>
-            <p className="mt-4 max-w-xl text-zinc-700">
-              0% alcohol, extra suaves y con el mismo cuidado de siempre. Dos
-              formatos para elegir.
+            <p className="mt-3 max-w-xl text-foreground">
+              Sin alcohol y extra suaves. Elegí tapa flexible o Flip top para
+              el cuidado de cada día.
             </p>
-            <div className="mt-10 grid max-w-2xl items-stretch justify-items-center gap-6 sm:grid-cols-2">
+            <Button asChild className="mt-5 h-auto min-h-11 whitespace-normal rounded-full px-5 py-2.5">
+              <a href={ML.toallitas} target="_blank" rel="noopener noreferrer">
+                Comprar toallitas <ArrowUpRight aria-hidden />
+              </a>
+            </Button>
+            </div>
+            <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5">
               {wipes.map((w) => (
                 <article
                   key={w.name}
-                  className="flex w-full max-w-xs flex-col items-center rounded-[28px] bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg"
+                  className="flex min-w-0 flex-col items-center rounded-3xl bg-card p-3 text-center text-card-foreground transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-4"
                 >
                   <img
                     src={w.img}
                     alt={w.alt}
-                    className="aspect-square w-full object-contain"
+                    className="h-28 w-full object-contain sm:h-36"
                   />
-                  <h3 className="mt-4 font-display text-xl font-black">
+                  <h3 className="mt-2 font-display text-lg font-black">
                     {w.name}
                   </h3>
-                  <p className="mt-2 text-sm text-zinc-600">{w.desc}</p>
+                  <p className="mt-1 text-xs leading-relaxed">{w.desc}</p>
                 </article>
               ))}
             </div>
-            <a
-              href={ML.duffy}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-zinc-900 px-7 py-3 text-sm font-bold text-white transition-all hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
-            >
-              Comprar toallitas en Mercado Libre <span aria-hidden>→</span>
-            </a>
           </div>
           </Reveal>
         </div>
