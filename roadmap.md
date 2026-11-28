@@ -9,3 +9,5 @@
 - [x] Replace provisional contact with the catalog’s official email and phone.
 - [x] Add accurate ANMAT regulatory information without a certification seal or machinery brands.
 - [x] Verify product sections and contact links on desktop and mobile.
+- [x] Extract real Promise and Lalas packaging images from the institutional catalog.
+- [x] Integrate the packages into their corresponding product lines and verify desktop/mobile rendering.

@@ -607,14 +607,19 @@ function Index() {
           </p>
           <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
             {promiseLines.map((line) => (
-              <div key={line.name}>
-                <h3 className="font-display text-2xl font-black">{line.name}</h3>
+              <article key={line.name} className="group overflow-hidden rounded-[28px] bg-card text-card-foreground">
+                <div className="flex h-72 items-center justify-center p-5 sm:h-80">
+                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-105" />
+                </div>
+                <div className="px-6 pb-7 sm:px-8">
+                <h3 className="font-display text-2xl font-black text-promise">{line.name}</h3>
                 <ul className="mt-4 space-y-3">
                   {line.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-duffy-yellow" />{feature}</li>
+                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-promise" />{feature}</li>
                   ))}
                 </ul>
-              </div>
+                </div>
+              </article>
             ))}
           </div>
           <Button asChild className="mt-8 h-auto min-h-11 whitespace-normal rounded-full bg-card px-7 py-3 text-promise hover:bg-card/90">
@@ -649,15 +654,20 @@ function Index() {
           </p>
           <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
             {lalasLines.map((line) => (
-              <div key={line.name}>
-                <p className="font-display text-4xl font-black text-duffy-yellow">{line.lengthCm}<span className="ml-2 text-lg">cm</span></p>
+              <article key={line.name} className="group overflow-hidden rounded-[28px] bg-card text-card-foreground">
+                <div className="flex h-72 items-center justify-center p-5 sm:h-80">
+                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-105" />
+                </div>
+                <div className="px-6 pb-7 sm:px-8">
+                <p className="font-display text-4xl font-black text-lalas">{line.lengthCm}<span className="ml-2 text-lg">cm</span></p>
                 <h3 className="mt-2 font-display text-2xl font-black">{line.name}</h3>
                 <ul className="mt-4 space-y-3">
                   {line.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-duffy-yellow" />{feature}</li>
+                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-lalas" />{feature}</li>
                   ))}
                 </ul>
-              </div>
+                </div>
+              </article>
             ))}
           </div>
           <Button asChild className="mt-8 h-auto min-h-11 whitespace-normal rounded-full bg-card px-7 py-3 text-lalas hover:bg-card/90">
