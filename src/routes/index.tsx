@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { CompanySection } from "@/components/company-section";
 import heroEtapaBebeAsset from "@/assets/hero-etapa-bebe.png.asset.json";
 import heroEtapaAdultosAsset from "@/assets/hero-etapa-adultos.jpg.asset.json";
 import heroEtapaMujeresAsset from "@/assets/hero-etapa-mujeres.jpg.asset.json";
@@ -273,12 +274,12 @@ function Index() {
           </a>
           <ul className="hidden items-center justify-center gap-7 text-sm font-bold uppercase tracking-wide md:flex lg:gap-8">
               {[
+                { href: "#nosotros", label: "Nosotros" },
                 { href: "#marcas", label: "Marcas" },
                 { href: "#etapas", label: "Etapas" },
                 { href: "#duffy", label: "Duffy" },
                 { href: "#promise", label: "Promise" },
                 { href: "#lalas", label: "Lalas" },
-                { href: "#nosotros", label: "Nosotros" },
                 { href: "#donde-comprar", label: "Dónde comprar" },
               ].map((item) => (
               <li key={item.href}>
@@ -380,32 +381,7 @@ function Index() {
         </div>
       </header>
 
-      {/* Features ticker */}
-      <div className="overflow-hidden bg-zinc-900 py-5 text-white">
-        <div className="zan-marquee flex w-max items-center">
-          {[0, 1].map((dup) => (
-            <ul
-              key={dup}
-              aria-hidden={dup === 1}
-              className="flex items-center gap-10 pr-10"
-            >
-              {features.map((f) => (
-                <li key={f.sub} className="flex items-baseline gap-2">
-                  <span className="font-display text-2xl font-black text-duffy-yellow">
-                    {f.title}
-                  </span>
-                  <span className="whitespace-nowrap text-sm font-semibold uppercase tracking-wide">
-                    {f.sub}
-                  </span>
-                  <span aria-hidden className="ml-6 text-duffy-plum-soft">
-                    ✦
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <CompanySection />
 
       {/* Brands */}
       <section id="marcas" className="scroll-mt-24">
@@ -500,6 +476,33 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Features ticker */}
+      <div className="overflow-hidden bg-zinc-900 py-5 text-white">
+        <div className="zan-marquee flex w-max items-center">
+          {[0, 1].map((dup) => (
+            <ul
+              key={dup}
+              aria-hidden={dup === 1}
+              className="flex items-center gap-10 pr-10"
+            >
+              {features.map((f) => (
+                <li key={f.sub} className="flex items-baseline gap-2">
+                  <span className="font-display text-2xl font-black text-duffy-yellow">
+                    {f.title}
+                  </span>
+                  <span className="whitespace-nowrap text-sm font-semibold uppercase tracking-wide">
+                    {f.sub}
+                  </span>
+                  <span aria-hidden className="ml-6 text-duffy-plum-soft">
+                    ✦
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* Duffy lineup */}
       <section
@@ -717,77 +720,6 @@ function Index() {
         </div>
       </section>
 
-      {/* About */}
-      <section id="nosotros" className="scroll-mt-24 bg-duffy-plum text-white">
-        <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-16">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <img
-                src={zanhangLogo.url}
-                alt="Logo de Zanhang S.A."
-                className="w-44 rounded-[24px] bg-white p-3 shadow-lg sm:w-52"
-              />
-              <p className="mt-5 font-script text-3xl text-duffy-yellow">nosotros</p>
-              <h2 className="mt-2 font-display text-4xl font-black tracking-tight sm:text-5xl">
-                Industria argentina con estándar internacional
-              </h2>
-              <p className="mt-5 max-w-lg leading-relaxed text-white/85">
-                Desde 2020 fabricamos productos de higiene descartables con
-                tecnología japonesa y controles de calidad en cada lote.
-                Pañales para bebés y adultos, higiene femenina y toallitas
-                húmedas que llegan a todo el país.
-              </p>
-            </div>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  n: "2020",
-                  d: "Año de fundación",
-                  card: "bg-white shadow-lg",
-                  num: "text-duffy-plum",
-                  label: "text-duffy-plum/70",
-                },
-                {
-                  n: "3",
-                  d: "Marcas propias",
-                  card: "bg-white shadow-lg",
-                  num: "text-duffy-plum",
-                  label: "text-duffy-plum/70",
-                },
-                {
-                  n: "100%",
-                  d: "Fabricación nacional",
-                  card: "bg-white shadow-lg",
-                  num: "text-duffy-plum",
-                  label: "text-duffy-plum/70",
-                },
-                {
-                  n: "+40",
-                  d: "Personas en el equipo",
-                  card: "bg-white shadow-lg",
-                  num: "text-duffy-plum",
-                  label: "text-duffy-plum/70",
-                },
-              ].map((s) => (
-                <li
-                  key={s.d}
-                  className={`rounded-[24px] p-5 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] ${s.card}`}
-                >
-                  <p className={`font-display text-3xl font-black ${s.num}`}>
-                    {s.n}
-                  </p>
-                  <p
-                    className={`mt-1 text-sm font-semibold uppercase tracking-wide ${s.label}`}
-                  >
-                    {s.d}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Where to buy */}
       <section
         id="donde-comprar"
@@ -925,12 +857,12 @@ function Index() {
           </div>
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-wide">
             {[
+              { href: "#nosotros", label: "Nosotros" },
               { href: "#marcas", label: "Marcas" },
               { href: "#etapas", label: "Etapas" },
               { href: "#duffy", label: "Duffy" },
               { href: "#promise", label: "Promise" },
               { href: "#lalas", label: "Lalas" },
-              { href: "#nosotros", label: "Nosotros" },
               { href: "#donde-comprar", label: "Dónde comprar" },
             ].map((l) => (
               <li key={l.href}>

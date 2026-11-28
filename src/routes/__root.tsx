@@ -81,8 +81,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Zanhang — Higiene descartable: Duffy, Promise y Lalas" },
       { name: "twitter:description", content: "Zanhang desarrolla y fabrica productos de higiene descartables en Argentina. Conocé nuestras marcas Duffy, Promise y Lalas y compralas en Mercado Libre." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/948cb3ea-ff3d-46bd-8521-a6d3138a0007/id-preview-09e31b0f--b8abf6cc-8ffd-4180-a36d-c655ebdc224d.lovable.app-1779925831383.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/948cb3ea-ff3d-46bd-8521-a6d3138a0007/id-preview-09e31b0f--b8abf6cc-8ffd-4180-a36d-c655ebdc224d.lovable.app-1779925831383.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -101,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es-AR">
       <head>
         <HeadContent />
       </head>
