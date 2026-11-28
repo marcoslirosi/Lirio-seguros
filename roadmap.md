@@ -14,3 +14,8 @@
 - [x] Differentiate Duffy product lines with catalog-backed details and a refined presentation.
 - [x] Verify Duffy images, line details and purchase links on desktop and mobile.
 - [x] Compact Duffy and wipes presentations, adjust line names and show both wipes formats.
+# UX and catalog fidelity
+- [ ] Simplify navigation and provide an accessible mobile menu.
+- [ ] Improve hierarchy, contrast and compact brand/product layouts.
+- [ ] Audit all visible copy against the institutional PDF and separate line-specific facts.
+- [ ] Verify product details, navigation and contact flows on desktop/mobile.

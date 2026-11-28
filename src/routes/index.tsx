@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteNavigation, navigationItems } from "@/components/site-navigation";
+import { BrandProducts } from "@/components/brand-products";
 import { CompanySection } from "@/components/company-section";
 import { corporate } from "@/lib/corporate";
-import { duffyLines, lalasLines, promiseLines } from "@/lib/product-catalog";
+import { duffyLines, lalasLines, promiseLines, infantSizes, diaperPresentations } from "@/lib/product-catalog";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Check, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Mail, Phone, MapPin, Store } from "lucide-react";
 import heroEtapaBebeAsset from "@/assets/hero-etapa-bebe.png.asset.json";
 import heroEtapaAdultosAsset from "@/assets/hero-etapa-adultos.jpg.asset.json";
 import heroEtapaMujeresAsset from "@/assets/hero-etapa-mujeres.jpg.asset.json";
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Fabricamos pañales y toallitas que mejoran la calidad de vida en cada etapa. Duffy, Promise y Lalas.",
+          "Desarrollamos y fabricamos productos de higiene descartables para cada etapa de la vida. Duffy, Promise y Lalas.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -61,699 +62,120 @@ export const Route = createFileRoute("/")({
 });
 
 const brands = [
-  {
-    name: "Duffy",
-    logo: duffyBrand,
-    tag: "Caminitos de aire",
-    desc: "La línea premium del cuidado diario. Pañales con toque algodón y tecnología japonesa, en talles RN a XXXG, más toallitas húmedas.",
-    bg: "bg-duffy-yellow",
-    soft: "bg-duffy-yellow-soft",
-    text: "text-zinc-900",
-    href: "#duffy",
-    ml: ML.duffy,
-  },
-  {
-    name: "Promise",
-    logo: promiseBrand,
-    tag: "Protección para adultos",
-    desc: "Pañales para adultos con máxima absorción, ajuste suave y discreción total, para acompañar cada día con comodidad y dignidad.",
-    bg: "bg-promise",
-    soft: "bg-promise-soft",
-    text: "text-white",
-    href: "#promise",
-    ml: ML.promise,
-  },
-  {
-    name: "Lalas",
-    logo: lalasBrand,
-    tag: "Higiene femenina",
-    desc: "Toallas y toallitas femeninas ultra suaves, con protección confiable y cómoda para acompañar cada día del mes.",
-    bg: "bg-lalas",
-    soft: "bg-lalas-soft",
-    text: "text-white",
-    href: "#lalas",
-    ml: ML.lalas,
-  },
+  { name: "Duffy", logo: duffyBrand, category: "Bebés", description: "Pañales infantiles diseñados para brindar suavidad, protección y confort, más toallitas húmedas para la higiene diaria.", href: "#duffy", tone: "bg-duffy-yellow-soft", accent: "border-duffy-orange" },
+  { name: "Promise", logo: promiseBrand, category: "Línea de incontinencia", description: "Pañales para adultos que ofrecen seguridad, comodidad y bienestar. Conocé las líneas Confort y Premium.", href: "#promise", tone: "bg-promise-soft", accent: "border-promise" },
+  { name: "Lalas", logo: lalasBrand, category: "Femenino", description: "Toallas femeninas que combinan protección, suavidad y libertad. Opciones diurnas y diurnas & nocturnas.", href: "#lalas", tone: "bg-lalas-soft", accent: "border-lalas" },
 ];
 
-const retailers = [
-  "Carrefour",
-  "Makro",
-  "Principales pañaleras del país",
-  "Supermercados",
-];
-
-const stages = [
-  {
-    emoji: "🍼",
-    age: "0 meses – 18 kg",
-    title: "Bebés",
-    desc: "Duffy los cuida desde el primer upa y Duffy Junior sigue el ritmo de los más grandes e inquietos: toque algodón, súper secos día y noche y orejas repegables.",
-    brand: "Duffy & Duffy Junior",
-    href: "#duffy",
-    bg: "bg-duffy-orange",
-    text: "text-white",
-  },
-  {
-    emoji: "🌸",
-    age: "Cada día del mes",
-    title: "Femenino",
-    desc: "Lalas cuida con toallas y toallitas femeninas ultra suaves: confort delicado, protección confiable y libertad para sentirte vos.",
-    brand: "Lalas",
-    href: "#lalas",
-    bg: "bg-lalas",
-    text: "text-white",
-  },
-  {
-    emoji: "💙",
-    age: "Todas las edades",
-    title: "Incontinencia",
-    desc: "Promise acompaña a adultos y adultos mayores con pañales de máxima absorción, ajuste suave y discreción total.",
-    brand: "Promise",
-    href: "#promise",
-    bg: "bg-promise",
-    text: "text-white",
-  },
-];
-
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
+function DiaperDetails({ purchaseKey }: { purchaseKey: "cotton" | "premium" }) {
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
-    >
-      {children}
-    </div>
+    <details className="mt-4 border-t border-border pt-3">
+      <summary className="min-h-11 text-[15px] font-semibold text-duffy-plum">Ver talles y presentaciones</summary>
+      <table className="w-full text-left text-sm">
+        <caption className="mb-3 text-left font-semibold">Unidades por paquete según talle</caption>
+        <thead><tr><th scope="col" className="pb-2">Talle / peso</th>{diaperPresentations[purchaseKey].map(pack => <th key={pack.format} scope="col" className="px-1 pb-2 text-center text-xs">{pack.format}</th>)}</tr></thead>
+        <tbody>{infantSizes.map((row, index) => <tr key={row.size} className="border-t border-border"><th scope="row" className="py-2 font-normal"><span className="font-bold">{row.size}</span><span className="block text-xs">{row.weight}</span></th>{diaperPresentations[purchaseKey].map(pack => <td key={pack.format} className="text-center">{pack.quantities[index] ?? "—"}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
   );
 }
 
 function Index() {
   return (
-    <div className="min-h-screen bg-duffy-cream font-sans text-zinc-900 antialiased selection:bg-duffy-plum selection:text-white">
-      {/* Announcement bar */}
-      <div className="bg-duffy-plum text-center text-sm font-bold text-white sm:text-[15px]">
-        <div className="mx-auto max-w-7xl px-6 py-3 lg:px-12">
-          Fabricamos higiene descartable en Argentina desde 2020
-          <a
-            href="#marcas"
-            className="ml-3 inline-flex items-center gap-1 rounded-sm underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-duffy-plum"
-          >
-            Conocé las marcas <span aria-hidden>→</span>
-          </a>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <nav aria-label="Principal" className="relative z-40">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-4 sm:gap-8 sm:px-6 sm:py-6 lg:px-12">
-          <a
-            href="/"
-            aria-label="Zanhang — Ir al inicio"
-            className="flex min-w-0 shrink-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-plum focus-visible:ring-offset-2"
-          >
-            <img
-              src={zanhangLogo.url}
-              alt="Zanhang S.A."
-              className="h-10 w-auto sm:h-12 md:h-14"
-            />
-          </a>
-          <ul className="hidden items-center justify-center gap-7 text-sm font-bold uppercase tracking-wide md:flex lg:gap-8">
+    <div className="site-content min-h-screen bg-background font-sans text-foreground antialiased">
+      <SiteNavigation />
+      <main id="contenido" tabIndex={-1}>
+        <CompanySection />
+        <section aria-labelledby="life-title" className="section-space bg-card">
+          <div className="site-container">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+              <div><p className="section-kicker">Cuidamos lo que más</p><h2 id="life-title" className="section-title max-w-2xl">Te acompañamos en cada etapa de tu vida.</h2></div>
+              <p className="max-w-sm text-muted-foreground">Tres marcas. Un portafolio integral de productos de higiene y cuidado.</p>
+            </div>
+            <div className="grid grid-cols-3 gap-3 sm:gap-6">
               {[
-                { href: "#nosotros", label: "Nosotros" },
-                { href: "#marcas", label: "Marcas" },
-                { href: "#etapas", label: "Etapas" },
-                { href: "#duffy", label: "Duffy" },
-                { href: "#promise", label: "Promise" },
-                { href: "#lalas", label: "Lalas" },
-                { href: "#donde-comprar", label: "Dónde comprar" },
-              ].map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="rounded-sm transition-colors hover:text-duffy-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-plum focus-visible:ring-offset-4"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="#donde-comprar"
-            aria-label="Comprá ahora — Ir a la sección Dónde comprar"
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-duffy-plum px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-duffy-plum/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-plum focus-visible:ring-offset-2 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
-          >
-            <span className="hidden sm:inline">Comprá ahora</span>
-            <span className="sm:hidden">Comprar</span>
-            <span aria-hidden>→</span>
-          </a>
-        </div>
-      </nav>
-
-      <CompanySection />
-
-      {/* Hero */}
-      <header className="relative overflow-hidden">
-        {/* Blobs flotantes */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="zan-float-slow absolute -left-20 top-32 h-64 w-64 rounded-full bg-duffy-yellow opacity-70 blur-3xl" />
-          <div
-            className="zan-float absolute right-4 top-8 h-44 w-44 rounded-full bg-duffy-plum-soft opacity-40 blur-3xl"
-            style={{ animationDelay: "1.4s" }}
-          />
-          <div
-            className="zan-float-slow absolute bottom-8 left-1/3 h-52 w-52 rounded-full bg-duffy-orange-soft opacity-80 blur-3xl"
-            style={{ animationDelay: "2.4s" }}
-          />
-        </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-16 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24">
-          <div>
-            <p className="zan-rise font-script text-3xl text-duffy-plum sm:text-4xl">
-              te acompañamos en cada etapa
-            </p>
-            <h1
-              className="zan-rise mt-3 font-display text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "120ms" }}
-            >
-              Zanhang cuida{" "}
-              <span className="text-duffy-plum">toda tu vida</span>
-            </h1>
-            <p
-              className="zan-rise mt-6 max-w-lg text-lg leading-relaxed text-zinc-700"
-              style={{ animationDelay: "240ms" }}
-            >
-              De la primera upa a los años dorados: desarrollamos y fabricamos
-              pañales para bebés y adultos, higiene femenina y toallitas
-              húmedas. Tres marcas, un mismo compromiso: mejorar tu calidad de
-              vida en cada etapa.
-            </p>
-            <div
-              className="zan-rise mt-8 flex flex-wrap gap-3"
-              style={{ animationDelay: "360ms" }}
-            >
-              <a
-                href="#marcas"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-duffy-plum px-7 py-3 text-sm font-bold text-white transition-all hover:bg-duffy-plum/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-plum focus-visible:ring-offset-2"
-              >
-                Ver las marcas <span aria-hidden>→</span>
-              </a>
-              <a
-                href={ML.duffy}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-duffy-plum px-7 py-3 text-sm font-bold text-zinc-900 transition-colors hover:bg-duffy-plum hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-plum focus-visible:ring-offset-2"
-              >
-                Comprar en Mercado Libre
-              </a>
+                { image: heroEtapaBebe, alt: "Bebé jugando", brand: "Duffy", category: "Bebés", href: "#duffy" },
+                { image: heroEtapaMujeres, alt: "Mujeres riendo juntas", brand: "Lalas", category: "Femenino", href: "#lalas" },
+                { image: heroEtapaAdultos, alt: "Pareja mayor sonriendo", brand: "Promise", category: "Incontinencia", href: "#promise" },
+              ].map(stage => <a key={stage.brand} href={stage.href} className="group min-w-0 rounded-2xl"><img src={stage.image} alt={stage.alt} loading="lazy" className="aspect-[3/4] max-h-80 w-full rounded-2xl object-cover transition-transform duration-300 motion-safe:group-hover:-translate-y-1" /><p className="mt-3 font-display text-lg font-bold sm:text-2xl">{stage.brand}</p><p className="text-sm text-muted-foreground">{stage.category}</p></a>)}
             </div>
           </div>
-          <div className="grid grid-cols-3 items-start gap-3 sm:gap-4 lg:scale-[1.06] lg:origin-bottom">
-            <img
-              src={heroEtapaBebe}
-              alt="Bebé jugando, línea Duffy"
-              className="zan-float aspect-[2/3] w-full rounded-[28px] object-cover shadow-lg sm:rounded-[36px]"
-            />
-            <img
-              src={heroEtapaMujeres}
-              alt="Mujeres riendo juntas, línea Lalas"
-              className="zan-float mt-5 aspect-[2/3] w-full rounded-[28px] object-cover shadow-lg sm:mt-8 sm:rounded-[36px] lg:mt-14"
-              style={{ animationDelay: "0.8s" }}
-            />
-            <img
-              src={heroEtapaAdultos}
-              alt="Pareja mayor sonriendo, línea Promise"
-              className="zan-float z-10 mt-10 aspect-[2/3] w-full rounded-[28px] object-cover shadow-lg sm:mt-16 sm:rounded-[36px] lg:mt-28"
-              style={{ animationDelay: "1.6s" }}
-            />
-          </div>
-        </div>
-      </header>
+        </section>
 
-      {/* Brands */}
-      <section id="marcas" className="scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12 lg:py-28">
-          <p className="font-script text-3xl text-duffy-plum">nuestras marcas</p>
-          <h2 className="mt-2 max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
-            Tres marcas, una misma fábrica de calidad
-          </h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {brands.map((b, i) => (
-              <Reveal key={b.name} delay={i * 120} className="h-full">
-              <article
-                className={`group flex h-full flex-col rounded-[36px] ${b.bg} ${b.text} p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl`}
-              >
-                <img
-                  src={b.logo}
-                  alt={b.name}
-                  width={300}
-                  height={160}
-                  className="h-16 w-auto max-w-[230px] object-contain object-left transition-transform duration-300 group-hover:scale-105 sm:h-20"
-                />
-                <p className="mt-2 font-script text-2xl opacity-90">{b.tag}</p>
-                <p className="mt-4 flex-1 leading-relaxed opacity-95">{b.desc}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={b.ml}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-zinc-900 px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
-                  >
-                    Ver en Mercado Libre <span aria-hidden>→</span>
-                  </a>
+        <section id="marcas" aria-labelledby="brands-title" className="section-space">
+          <div className="site-container">
+            <p className="section-kicker">Nuestras marcas</p>
+            <h2 id="brands-title" className="section-title">Distintas necesidades. El mismo compromiso.</h2>
+            <div id="etapas" className="mt-8 grid gap-5 md:grid-cols-3">
+              {brands.map(brand => <article key={brand.name} className={`flex flex-col rounded-2xl border-t-4 p-6 ${brand.tone} ${brand.accent}`}>
+                <img src={brand.logo} alt={brand.name} className="h-20 w-full object-contain object-left" loading="lazy" />
+                <h3 className="mt-5 font-display text-xl font-bold">{brand.category}</h3>
+                <p className="mt-3 flex-1">{brand.description}</p>
+                <Button asChild variant="outline" className="mt-6 min-h-11 self-start rounded-full border-foreground/20 bg-card font-semibold"><a href={brand.href}>Conocé las líneas <ArrowUpRight aria-hidden /></a></Button>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="duffy" aria-labelledby="duffy-title" className="section-space bg-duffy-yellow-soft">
+          <div className="site-container">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div><img src={duffyLogo.url} alt="Duffy" className="mb-4 h-16 w-auto" loading="lazy" /><h2 id="duffy-title" className="section-title">Pañales infantiles y toallitas húmedas</h2><p className="mt-3 max-w-2xl text-muted-foreground">Conocé las características, talles y presentaciones de cada línea.</p></div>
+              <a href="#marcas" className="inline-flex min-h-11 items-center text-sm font-semibold text-duffy-plum underline underline-offset-4">Todas las marcas</a>
+            </div>
+            <div className="mt-8 grid items-start gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {duffyLines.map(product => <article key={product.name} className={`flex flex-col overflow-hidden rounded-2xl border-t-4 bg-card ${product.accent}`}>
+                <div className={`px-5 pt-5 ${product.tone}`}>
+                  <h3 className="min-h-14 font-display text-2xl font-bold leading-tight">{product.name}</h3>
+                  <img src={product.image} alt={product.alt} width={1200} height={900} loading="lazy" className="h-44 w-full object-contain" />
                 </div>
-              </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Life stages */}
-      <section id="etapas" className="scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12 lg:py-28">
-          <Reveal>
-            <p className="font-script text-3xl text-duffy-plum">
-              de la primera upa a los años dorados
-            </p>
-            <h2 className="mt-2 max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl">
-              Zanhang te acompaña en cada etapa de tu vida
-            </h2>
-            <p className="mt-4 max-w-xl text-lg text-zinc-700">
-              Un mismo cuidado que crece con vos, marca tras marca.
-            </p>
-          </Reveal>
-          <div className="relative mt-14">
-            <div
-              aria-hidden
-              className="zan-dash-line absolute inset-x-16 top-12 hidden h-1 rounded-full opacity-40 lg:block"
-            />
-            <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {stages.map((s, i) => (
-                <Reveal key={s.title} delay={i * 140} className="h-full">
-                  <li
-                    className={`group flex h-full flex-col rounded-[36px] ${s.bg} ${s.text} p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:rotate-1 hover:shadow-xl`}
-                  >
-                    <span
-                      aria-hidden
-                      className="zan-float text-5xl"
-                      style={{ animationDelay: `${i * 0.5}s` }}
-                    >
-                      {s.emoji}
-                    </span>
-                    <p className="mt-5 text-xs font-bold uppercase tracking-widest opacity-70">
-                      {s.age}
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl font-black">
-                      {s.title}
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed opacity-90">
-                      {s.desc}
-                    </p>
-                    <a
-                      href={s.href}
-                      className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/25 px-4 py-2 text-xs font-bold backdrop-blur-sm transition-colors hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                      {s.brand} <span aria-hidden>→</span>
-                    </a>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* Duffy lineup */}
-      <section
-        id="duffy"
-        className="relative scroll-mt-24 overflow-hidden bg-duffy-yellow"
-      >
-        <div className="relative mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-14">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <img
-              src={duffyLogo.url}
-              alt="Duffy"
-              width={480}
-              height={360}
-              className="h-14 w-auto sm:h-16"
-            />
-            <span className="text-sm font-bold text-foreground">
-              Pañales infantiles & higiene diaria
-            </span>
-          </div>
-          <p className="mt-5 font-script text-3xl text-duffy-plum sm:text-4xl">
-            del primer upa a correr libres
-          </p>
-          <h2 className="mt-1 font-display text-4xl font-black text-foreground sm:text-5xl">
-            Una familia, distintas líneas de cuidado.
-          </h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-foreground">
-            Cotton, Premium Cotton y Junior, más nuestras toallitas húmedas:
-            el cuidado que acompaña cada día.
-          </p>
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {duffyLines.map((p, i) => (
-              <Reveal key={p.name} delay={i * 120} className="h-full">
-                <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border-t-4 bg-card text-card-foreground transition-transform duration-300 motion-safe:hover:-translate-y-1 ${p.accent}`}>
-                  <div className={`px-5 pt-4 ${p.tone}`}>
-                    <h3 className="min-h-14 font-display text-2xl font-black leading-tight text-foreground">{p.name}</h3>
-                    <div className="flex h-40 items-center justify-center pb-2">
-                    <img
-                      src={p.image}
-                      alt={p.alt}
-                      width={1200}
-                      height={900}
-                      className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105"
-                    />
-                    </div>
-                  </div>
-                  <div className="flex flex-1 flex-col p-4">
-                    <p className="min-h-10 text-sm leading-relaxed">{p.description}</p>
-                    <ul className="mt-3 space-y-1.5">
-                      {p.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm">
-                          <Check aria-hidden className={`mt-0.5 size-4 shrink-0 ${p.iconTone}`} />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-auto pt-4">
-                      <p className="text-xs font-bold uppercase">{p.purchaseKey === "toallitas" ? "Presentación" : "Talles disponibles"}</p>
-                      <div className="mt-2 flex min-h-8 flex-wrap gap-1.5">
-                        {p.sizes.map((size) => <span key={size} className="inline-flex items-center rounded-md border border-border px-2 py-1 text-xs font-bold">{size}</span>)}
-                      </div>
-                      <div className="mt-3 border-t border-border pt-2">
-                        <p className="text-xs font-bold leading-relaxed">{p.format}</p>
-                      </div>
-                    </div>
-                    <Button asChild className="mt-4 min-h-11 w-full rounded-full bg-duffy-plum text-primary-foreground hover:bg-duffy-plum/90 focus-visible:ring-duffy-plum">
-                    <a
-                      href={ML[p.purchaseKey]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Comprar ${p.name} de Duffy en Mercado Libre`}
-                    >
-                      Comprar <ArrowUpRight aria-hidden />
-                    </a>
-                    </Button>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Promise — adult diapers */}
-      <section
-        id="promise"
-        aria-label="Promise: pañales para adultos"
-        className="scroll-mt-24 bg-promise text-primary-foreground"
-      >
-        <Reveal>
-        <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
-          <p className="font-script text-3xl opacity-90">
-            protección en cada momento
-          </p>
-          <img
-            src={promiseBrand}
-            alt="Promise"
-            width={480}
-            height={190}
-            className="mt-2 h-14 w-auto sm:h-16"
-          />
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed opacity-95">
-            Pañales para adultos con máxima absorción y ajuste suave, pensados
-            para dar comodidad, seguridad y discreción todos los días, de día
-            y de noche.
-          </p>
-          <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
-            {promiseLines.map((line) => (
-              <article key={line.name} className="group grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 py-2 sm:grid-cols-1 sm:gap-2 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-5">
-                <div className="flex h-56 items-center justify-center sm:h-64">
-                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-56 w-56 max-w-none shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-72 sm:w-72" />
+                <div className="p-5">
+                  <p className="min-h-20 text-[15px] leading-relaxed">{product.description}</p>
+                  <ul className="mt-3 min-h-36 space-y-2">{product.features.map(feature => <li key={feature} className="flex items-start gap-2 text-[15px] leading-relaxed"><Check aria-hidden className={`mt-1 size-4 shrink-0 ${product.iconTone}`} /><span>{feature}</span></li>)}</ul>
+                  {(product.purchaseKey === "cotton" || product.purchaseKey === "premium") ? <DiaperDetails purchaseKey={product.purchaseKey} /> : <details className="mt-4 border-t border-border pt-3"><summary className="min-h-11 text-[15px] font-semibold text-duffy-plum">Ver presentaciones</summary><p className="text-sm font-semibold">{product.sizes.join(" · ")}</p><p className="mt-2 text-sm">{product.format}</p>{product.purchaseKey === "toallitas" && <p className="mt-3 text-sm leading-relaxed">Flip top: tapa plástica con sistema de frescura protegida. Tapa flexible: liviana y fácil de llevar.</p>}</details>}
+                  <Button asChild variant="brand" className="mt-4 w-full rounded-full"><a href={ML[product.purchaseKey]} target="_blank" rel="noopener noreferrer" aria-label={`Comprar ${product.name} en Mercado Libre`}>Comprar <ArrowUpRight aria-hidden /></a></Button>
                 </div>
-                <div>
-                <h3 className="font-display text-xl font-black sm:text-2xl">{line.name}</h3>
-                <ul className="mt-4 space-y-3">
-                  {line.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm"><Check aria-hidden className="size-4 shrink-0 text-duffy-yellow" />{feature}</li>
-                  ))}
-                </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-          <Button asChild className="mt-8 h-auto min-h-11 whitespace-normal rounded-full bg-card px-7 py-3 text-promise hover:bg-card/90">
-            <a href={ML.promise} target="_blank" rel="noopener noreferrer">Ver Promise en Mercado Libre <ArrowUpRight aria-hidden /></a>
-          </Button>
-        </div>
-        </Reveal>
-      </section>
-
-      {/* Lalas — feminine care */}
-      <section
-        id="lalas"
-        aria-label="Lalas: toallas femeninas"
-        className="scroll-mt-24 bg-lalas text-primary-foreground"
-      >
-        <Reveal>
-        <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
-          <p className="font-script text-3xl opacity-90">
-            suavidad todos los días
-          </p>
-          <img
-            src={lalasBrand}
-            alt="Lalas"
-            width={480}
-            height={260}
-            className="mt-2 h-20 w-auto sm:h-24"
-          />
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed opacity-95">
-            Higiene femenina ultra suave: toallas femeninas con
-            protección confiable y confort delicado para acompañar cada día
-            del mes.
-          </p>
-          <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
-            {lalasLines.map((line) => (
-              <article key={line.name} className="group grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 py-2 sm:grid-cols-1 sm:gap-2 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-5">
-                <div className="flex h-56 items-center justify-center sm:h-64">
-                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-44 w-44 max-w-none shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-64 sm:w-64" />
-                </div>
-                <div>
-                <p className="font-display text-3xl font-black text-duffy-yellow">{line.lengthCm}<span className="ml-2 text-base">cm</span></p>
-                <h3 className="mt-2 font-display text-xl font-black sm:text-2xl">{line.name}</h3>
-                <ul className="mt-4 space-y-3">
-                  {line.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm"><Check aria-hidden className="size-4 shrink-0 text-duffy-yellow" />{feature}</li>
-                  ))}
-                </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-          <Button asChild className="mt-8 h-auto min-h-11 whitespace-normal rounded-full bg-card px-7 py-3 text-lalas hover:bg-card/90">
-            <a href={ML.lalas} target="_blank" rel="noopener noreferrer">Ver Lalas en Mercado Libre <ArrowUpRight aria-hidden /></a>
-          </Button>
-        </div>
-        </Reveal>
-      </section>
-
-      {/* Where to buy */}
-      <section
-        id="donde-comprar"
-        className="scroll-mt-24 overflow-hidden bg-duffy-yellow-soft"
-      >
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-20">
-          <div className="grid items-end gap-6 border-b-2 border-duffy-plum/20 pb-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="font-script text-3xl text-duffy-plum">cerca tuyo</p>
-              <h2 className="mt-1 max-w-2xl font-display text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-                Elegí cómo querés encontrarnos
-              </h2>
-            </div>
-            <p className="max-w-sm text-base font-semibold text-zinc-700 md:text-right">
-              Tres marcas argentinas para acompañarte, estés donde estés.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="flex flex-col rounded-[36px] bg-white p-7 shadow-lg sm:p-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-duffy-yellow text-2xl" aria-hidden="true">
-                ●
-              </div>
-              <h3 className="mt-7 font-display text-3xl font-black text-duffy-plum">
-                En tiendas físicas
-              </h3>
-              <p className="mt-3 text-zinc-700">
-                Encontrá nuestros productos en las principales cadenas y
-                pañaleras de todo el país.
-              </p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {retailers.map((retailer, index) => (
-                  <li
-                    key={retailer}
-                    className="flex items-center gap-4 rounded-[24px] bg-duffy-yellow-soft px-5 py-4 font-display text-lg font-black leading-tight"
-                  >
-                    <span className="text-sm text-duffy-plum" aria-hidden="true">
-                      0{index + 1}
-                    </span>
-                    {retailer}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-auto pt-8 font-script text-2xl text-duffy-plum">
-                cuidado para cada etapa
-              </p>
-            </div>
-
-            <div className="relative overflow-hidden rounded-[36px] bg-duffy-plum p-7 text-white shadow-xl sm:p-10">
-              <div
-                className="absolute -right-16 -top-20 h-56 w-56 rounded-full border-[36px] border-duffy-yellow/90"
-                aria-hidden="true"
-              />
-              <div className="relative flex h-full flex-col">
-                <span className="inline-flex self-start rounded-full bg-white/15 px-4 py-2 text-xs font-black uppercase tracking-wider">
-                  Distribuidores y comercios
-                </span>
-                <h3 className="mt-6 font-display text-3xl font-black sm:text-4xl">
-                  ¿Querés vender nuestros productos?
-                </h3>
-                <p className="mt-3 max-w-md text-white/85">
-                  Sumate a la red de comercios, pañaleras y distribuidores que
-                  trabajan con Duffy, Lalas y Promise en todo el país.
-                </p>
-                <Button asChild className="mt-8 h-auto min-h-11 self-start rounded-full bg-card px-7 py-3 font-display text-base font-black uppercase text-duffy-plum hover:bg-card/90">
-                  <a href={`mailto:${corporate.contactEmail}?subject=Quiero%20vender%20productos%20Zanhang`}>Contactanos <ArrowUpRight aria-hidden /></a>
-                </Button>
-                <a href={corporate.contactPhoneHref} className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"><Phone aria-hidden className="size-4" />{corporate.contactPhone}</a>
-                <p className="mt-auto pt-8 font-script text-2xl text-duffy-yellow">
-                  crezcamos juntos
-                </p>
-              </div>
+              </article>)}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Fábrica */}
-      <section id="fabrica" className="scroll-mt-24 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div data-reveal>
-              <p className="font-script text-3xl text-duffy-plum">dónde estamos</p>
-              <h2 className="mt-2 font-display text-4xl font-black uppercase leading-[0.95] text-zinc-900 sm:text-5xl">
-                Nuestra fábrica
-              </h2>
-              <p className="mt-5 max-w-md text-lg text-zinc-700">
-                Producimos en Fátima, Provincia de Buenos Aires, desde donde
-                abastecemos a todo el país.
-              </p>
-              <p className="mt-6 font-display text-xl font-black text-duffy-plum">
-                Av. Dr. Arturo Frondizi 2088
-                <br />
-                B1629 Fátima, Provincia de Buenos Aires
-              </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Arturo+Frondizi+2088,+B1629+Fatima,+Provincia+de+Buenos+Aires"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-duffy-plum px-7 py-3 font-display text-base font-black uppercase text-white transition hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-duffy-plum/40"
-              >
-                Cómo llegar
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div
-              className="overflow-hidden rounded-[36px] border-4 border-duffy-plum/10 shadow-lg"
-              data-reveal
-            >
-              <iframe
-                title="Mapa de la fábrica de Zanhang en Fátima, Provincia de Buenos Aires"
-                src="https://www.google.com/maps?q=Av.%20Dr.%20Arturo%20Frondizi%202088%2C%20B1629%20Fatima%2C%20Provincia%20de%20Buenos%20Aires&output=embed"
-                className="h-[360px] w-full sm:h-[440px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+        <BrandProducts id="promise" logo={promiseBrand} title="Pañales para adultos" description="Seguridad, comodidad y bienestar. Dos líneas con características propias para el cuidado de adultos." lines={promiseLines} href={ML.promise} tone="bg-promise-soft" accent="text-promise" />
+        <BrandProducts id="lalas" logo={lalasBrand} title="Toallas femeninas" description="Protección, suavidad y libertad para cada momento. Conocé las diferencias entre nuestras líneas diurnas y diurnas & nocturnas." lines={lalasLines} href={ML.lalas} tone="bg-lalas-soft" accent="text-lalas" />
+
+        <section id="donde-comprar" aria-labelledby="buy-title" className="section-space bg-card">
+          <div className="site-container">
+            <p className="section-kicker">Cerca tuyo</p><h2 id="buy-title" className="section-title">Dónde encontrar nuestros productos</h2>
+            <div className="mt-8 grid gap-10 lg:grid-cols-2">
+              <div><Store aria-hidden className="mb-4 size-7 text-duffy-plum" /><h3 className="font-display text-2xl font-bold">Tiendas y supermercados</h3><ul className="mt-5 divide-y divide-border">{["Carrefour", "Makro", "Principales pañaleras del país", "Supermercados"].map(retailer => <li key={retailer} className="py-3 font-semibold">{retailer}</li>)}</ul></div>
+              <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"><h3 className="font-display text-2xl font-bold">Mercado Libre</h3><div className="mt-5 divide-y divide-border">{[{ brand: "Duffy", href: ML.duffy, official: true }, { brand: "Promise", href: ML.promise, official: false }, { brand: "Lalas", href: ML.lalas, official: false }].map(item => <Button key={item.brand} asChild variant="ghost" className="flex h-auto min-h-14 w-full justify-between rounded-none px-0 text-base"><a href={item.href} target="_blank" rel="noopener noreferrer">{item.official ? `Comprar ${item.brand}` : `Buscar ${item.brand}`}<ArrowUpRight aria-hidden /></a></Button>)}</div></div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 py-14 sm:flex-row sm:items-center lg:px-12">
-          <div>
-            <p className="font-display text-3xl font-black uppercase">Zanhang</p>
-            <p className="mt-2 max-w-sm text-sm text-white/70">
-              Higiene descartable que mejora la calidad de vida en cada etapa.
-              Duffy · Promise · Lalas.
-            </p>
+        <section id="contacto" aria-labelledby="contact-title" className="section-space bg-duffy-plum text-on-brand">
+          <div className="site-container grid items-center gap-8 lg:grid-cols-2">
+            <div><p className="mb-3 font-semibold">Distribuidores y comercios</p><h2 id="contact-title" className="section-title">¿Querés vender nuestros productos?</h2><p className="mt-4 max-w-lg">Contactanos para conocer nuestras líneas Duffy, Promise y Lalas y conversar sobre oportunidades comerciales.</p></div>
+            <address className="min-w-0 not-italic lg:pl-8">
+              <Button asChild variant="outline" className="h-auto min-h-12 rounded-full bg-card px-6 py-3 text-duffy-plum"><a href={`mailto:${corporate.contactEmail}?subject=Quiero%20vender%20productos%20Zanhang`}>Contactanos <ArrowUpRight aria-hidden /></a></Button>
+              <a href={`mailto:${corporate.contactEmail}`} className="mt-5 flex min-h-11 items-center gap-3 text-on-brand underline underline-offset-4"><Mail aria-hidden className="size-5 shrink-0" /><span className="break-all">{corporate.contactEmail}</span></a>
+              <a href={corporate.contactPhoneHref} className="mt-2 flex min-h-11 items-center gap-3 text-on-brand underline underline-offset-4"><Phone aria-hidden className="size-5 shrink-0" />{corporate.contactPhone}</a>
+            </address>
           </div>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-wide">
-            {[
-              { href: "#nosotros", label: "Nosotros" },
-              { href: "#marcas", label: "Marcas" },
-              { href: "#etapas", label: "Etapas" },
-              { href: "#duffy", label: "Duffy" },
-              { href: "#promise", label: "Promise" },
-              { href: "#lalas", label: "Lalas" },
-              { href: "#donde-comprar", label: "Dónde comprar" },
-            ].map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="rounded-sm transition-colors hover:text-duffy-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <address className="mx-auto flex max-w-7xl flex-col gap-3 px-6 pb-8 not-italic sm:flex-row sm:flex-wrap sm:gap-x-8 lg:px-12">
-          <a href={`mailto:${corporate.contactEmail}`} className="inline-flex min-h-11 items-center gap-2 break-all text-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-yellow"><Mail aria-hidden className="size-4 shrink-0" />{corporate.contactEmail}</a>
-          <a href={corporate.contactPhoneHref} className="inline-flex min-h-11 items-center gap-2 text-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duffy-yellow"><Phone aria-hidden className="size-4 shrink-0" />{corporate.contactPhone}</a>
-        </address>
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-6 pb-6 text-sm text-primary-foreground/80 lg:px-12">
-          <p>Razón social: {corporate.legalName}</p>
-          <p>CUIT: {corporate.taxId}</p>
-        </div>
-        <div className="border-t border-primary-foreground/10 py-6 text-center text-xs text-primary-foreground/70">
-          © {new Date().getFullYear()} Zanhang S.A. — Todos los derechos
-          reservados.
+        </section>
+
+        <section id="fabrica" aria-labelledby="factory-title" className="section-space bg-card">
+          <div className="site-container grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <div><MapPin aria-hidden className="mb-4 size-7 text-duffy-plum" /><p className="section-kicker">Pilar · Buenos Aires</p><h2 id="factory-title" className="section-title">Nuestra fábrica</h2><p className="mt-4">Producción local y distribución nacional.</p><address className="mt-5 text-lg font-semibold not-italic">Av. Dr. Arturo Frondizi 2088<br />Fátima, Provincia de Buenos Aires</address><Button asChild variant="brand" className="mt-6 rounded-full"><a href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Arturo+Frondizi+2088,+Fatima,+Provincia+de+Buenos+Aires" target="_blank" rel="noopener noreferrer">Cómo llegar <ArrowUpRight aria-hidden /></a></Button></div>
+            <iframe title="Mapa de la fábrica de Zanhang en Fátima, Provincia de Buenos Aires" src="https://www.google.com/maps?q=Av.%20Dr.%20Arturo%20Frondizi%202088%2C%20Fatima%2C%20Provincia%20de%20Buenos%20Aires&output=embed" className="h-80 w-full rounded-2xl border border-border sm:h-96" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          </div>
+        </section>
+      </main>
+      <footer className="bg-primary py-10 text-on-brand">
+        <div className="site-container">
+          <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]"><div><p className="font-display text-3xl font-bold">Zanhang</p><p className="mt-3 max-w-sm">Calidad que cuida. Innovación que impulsa.</p><p className="mt-2 text-sm">Duffy, Promise y Lalas son marcas registradas de Zanhang S.A.</p></div><nav aria-label="Navegación al pie"><ul className="grid grid-cols-2 gap-x-6">{navigationItems.map(item => <li key={item.href}><a href={item.href} className="inline-flex min-h-11 items-center text-sm hover:underline">{item.label}</a></li>)}</ul></nav></div>
+          <address className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-on-brand/25 pt-6 not-italic"><a href={`mailto:${corporate.contactEmail}`} className="inline-flex min-h-11 items-center gap-2 break-all text-sm"><Mail aria-hidden className="size-4 shrink-0" />{corporate.contactEmail}</a><a href={corporate.contactPhoneHref} className="inline-flex min-h-11 items-center gap-2 text-sm"><Phone aria-hidden className="size-4 shrink-0" />{corporate.contactPhone}</a></address>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm"><p>Razón social: {corporate.legalName}</p><p>CUIT: {corporate.taxId}</p></div><p className="mt-5 text-sm">© {new Date().getFullYear()} Zanhang S.A. — Todos los derechos reservados.</p>
         </div>
       </footer>
     </div>

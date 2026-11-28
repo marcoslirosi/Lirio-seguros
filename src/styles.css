@@ -27,6 +27,7 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
+  --color-on-brand: var(--on-brand);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -85,6 +86,7 @@
 
 
 :root {
+  --on-brand: oklch(1 0 0);
   --radius: 0.625rem;
   --brand-bg: oklch(0.987 0.003 247);
   --brand-light: oklch(0.953 0.018 240);
@@ -117,7 +119,7 @@
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.43 0.025 257);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
@@ -281,3 +283,21 @@
     transition: none;
   }
 }
+
+/* Shared rhythm and readable content across the corporate portfolio. */
+.site-container { max-width: 1280px; margin-inline: auto; padding-inline: 24px; }
+.section-space { padding-block: 56px; }
+.section-title { font-family: var(--font-display); font-size: 32px; line-height: 1.2; font-weight: 800; }
+.section-kicker { font-weight: 700; color: var(--duffy-plum); margin-bottom: 12px; }
+.site-content { font-size: 16px; line-height: 1.65; letter-spacing: 0; }
+.site-content h1, .site-content h2, .site-content h3 { letter-spacing: 0; }
+.site-content p { text-wrap: pretty; }
+.site-content section { scroll-margin-top: 104px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--duffy-plum); outline-offset: 4px; }
+.skip-link { position: fixed; top: 8px; left: 16px; z-index: 80; transform: translateY(-160%); padding: 12px 20px; background: var(--card); color: var(--foreground); border: 2px solid var(--duffy-plum); }
+.skip-link:focus { transform: translateY(0); }
+summary { cursor: pointer; }
+details[open] summary { margin-bottom: 16px; }
+@media (min-width: 640px) { .section-title { font-size: 40px; } }
+@media (min-width: 1024px) { .site-container { padding-inline: 48px; } .section-space { padding-block: 72px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
