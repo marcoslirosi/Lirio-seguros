@@ -305,6 +305,8 @@ function Index() {
         </div>
       </nav>
 
+      <CompanySection />
+
       {/* Hero */}
       <header className="relative overflow-hidden">
         {/* Blobs flotantes */}
@@ -718,10 +720,6 @@ function Index() {
           </Reveal>
         </div>
       </section>
-
-      <Reveal>
-        <CompanySection />
-      </Reveal>
 
       {/* Where to buy */}
       <section
