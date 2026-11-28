@@ -10,8 +10,6 @@ import heroEtapaAdultosAsset from "@/assets/hero-etapa-adultos.jpg.asset.json";
 import heroEtapaMujeresAsset from "@/assets/hero-etapa-mujeres.jpg.asset.json";
 import duffyLogo from "@/assets/duffy-logo.png.asset.json";
 import zanhangLogo from "@/assets/zanhang-logo.png.asset.json";
-import wipesFlexAsset from "@/assets/duffy-wipes-flex.png.asset.json";
-import wipesHardAsset from "@/assets/duffy-wipes-hard.png.asset.json";
 import duffyBrandAsset from "@/assets/duffy-brand.png.asset.json";
 import promiseBrandAsset from "@/assets/promise-brand.png.asset.json";
 import lalasBrandAsset from "@/assets/lalas-brand-v2.png.asset.json";
@@ -19,8 +17,6 @@ import lalasBrandAsset from "@/assets/lalas-brand-v2.png.asset.json";
 const heroEtapaBebe = heroEtapaBebeAsset.url;
 const heroEtapaAdultos = heroEtapaAdultosAsset.url;
 const heroEtapaMujeres = heroEtapaMujeresAsset.url;
-const wipesFlex = wipesFlexAsset.url;
-const wipesHard = wipesHardAsset.url;
 const duffyBrand = duffyBrandAsset.url;
 const promiseBrand = promiseBrandAsset.url;
 const lalasBrand = lalasBrandAsset.url;
@@ -97,21 +93,6 @@ const brands = [
     text: "text-white",
     href: "#lalas",
     ml: ML.lalas,
-  },
-];
-
-const wipes = [
-  {
-    img: wipesFlex,
-    alt: "Toallitas húmedas Duffy tapa flexible",
-    name: "Tapa flexible",
-    desc: "El formato clásico para llevar a todos lados.",
-  },
-  {
-    img: wipesHard,
-    alt: "Toallitas húmedas Duffy tapa plástica",
-    name: "Flip top",
-    desc: "Tapa plástica que protege la frescura.",
   },
 ];
 
@@ -607,51 +588,6 @@ function Index() {
           </Button>
         </div>
         </Reveal>
-      </section>
-
-      {/* Wipes */}
-      <section id="toallitas" className="scroll-mt-24 bg-duffy-orange-soft">
-        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-12">
-          <Reveal>
-          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.2fr]">
-            <div>
-            <p className="font-script text-3xl text-duffy-plum">
-              de pies a cabeza
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-black sm:text-4xl">
-              Nuestras toallitas húmedas
-            </h2>
-            <p className="mt-3 max-w-xl text-foreground">
-              Sin alcohol y extra suaves. Elegí tapa flexible o Flip top para
-              el cuidado de cada día.
-            </p>
-            <Button asChild className="mt-5 h-auto min-h-11 whitespace-normal rounded-full px-5 py-2.5">
-              <a href={ML.toallitas} target="_blank" rel="noopener noreferrer">
-                Comprar toallitas <ArrowUpRight aria-hidden />
-              </a>
-            </Button>
-            </div>
-            <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5">
-              {wipes.map((w) => (
-                <article
-                  key={w.name}
-                  className="flex min-w-0 flex-col items-center rounded-3xl bg-card p-3 text-center text-card-foreground transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-4"
-                >
-                  <img
-                    src={w.img}
-                    alt={w.alt}
-                    className="h-28 w-full object-contain sm:h-36"
-                  />
-                  <h3 className="mt-2 font-display text-lg font-black">
-                    {w.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed">{w.desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-          </Reveal>
-        </div>
       </section>
 
       {/* Where to buy */}
