@@ -607,15 +607,15 @@ function Index() {
           </p>
           <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
             {promiseLines.map((line) => (
-              <article key={line.name} className="group overflow-hidden rounded-[28px] bg-card text-card-foreground">
-                <div className="flex h-72 items-center justify-center p-5 sm:h-80">
-                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-105" />
+              <article key={line.name} className="group grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 py-2 sm:grid-cols-1 sm:gap-2 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-5">
+                <div className="flex h-56 items-center justify-center sm:h-64">
+                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-56 w-56 max-w-none shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-72 sm:w-72" />
                 </div>
-                <div className="px-6 pb-7 sm:px-8">
-                <h3 className="font-display text-2xl font-black text-promise">{line.name}</h3>
+                <div>
+                <h3 className="font-display text-xl font-black sm:text-2xl">{line.name}</h3>
                 <ul className="mt-4 space-y-3">
                   {line.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-promise" />{feature}</li>
+                    <li key={feature} className="flex items-start gap-2 text-sm"><Check aria-hidden className="size-4 shrink-0 text-duffy-yellow" />{feature}</li>
                   ))}
                 </ul>
                 </div>
@@ -654,16 +654,16 @@ function Index() {
           </p>
           <div className="mt-8 grid gap-8 border-t border-primary-foreground/25 pt-8 sm:grid-cols-2">
             {lalasLines.map((line) => (
-              <article key={line.name} className="group overflow-hidden rounded-[28px] bg-card text-card-foreground">
-                <div className="flex h-72 items-center justify-center p-5 sm:h-80">
-                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-105" />
+              <article key={line.name} className="group grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 py-2 sm:grid-cols-1 sm:gap-2 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-5">
+                <div className="flex h-56 items-center justify-center sm:h-64">
+                  <img src={line.image} alt={line.alt} width={720} height={720} loading="lazy" className="h-44 w-44 max-w-none shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-64 sm:w-64" />
                 </div>
-                <div className="px-6 pb-7 sm:px-8">
-                <p className="font-display text-4xl font-black text-lalas">{line.lengthCm}<span className="ml-2 text-lg">cm</span></p>
-                <h3 className="mt-2 font-display text-2xl font-black">{line.name}</h3>
+                <div>
+                <p className="font-display text-3xl font-black text-duffy-yellow">{line.lengthCm}<span className="ml-2 text-base">cm</span></p>
+                <h3 className="mt-2 font-display text-xl font-black sm:text-2xl">{line.name}</h3>
                 <ul className="mt-4 space-y-3">
                   {line.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3"><Check aria-hidden className="size-5 shrink-0 text-lalas" />{feature}</li>
+                    <li key={feature} className="flex items-start gap-2 text-sm"><Check aria-hidden className="size-4 shrink-0 text-duffy-yellow" />{feature}</li>
                   ))}
                 </ul>
                 </div>
