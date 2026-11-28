@@ -16,15 +16,16 @@ const metrics = [
 
 export function CompanySection() {
   return (
-    <section id="nosotros" aria-labelledby="company-title" className="scroll-mt-24 bg-card text-card-foreground">
+    <>
+    <section id="nosotros" aria-labelledby="company-title" className="scroll-mt-24 border-t border-border bg-card text-card-foreground">
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
             <img src={zanhangLogo.url} alt="Zanhang S.A." className="h-16 w-auto object-contain object-left" loading="lazy" />
-            <p className="mt-6 font-script text-3xl text-duffy-plum">nosotros</p>
-            <h2 id="company-title" className="mt-2 font-display text-4xl font-black leading-tight sm:text-5xl">
+            <h2 id="company-title" className="mt-6 font-script text-3xl text-duffy-plum">Nosotros</h2>
+            <p className="mt-2 font-display text-4xl font-black leading-tight sm:text-5xl">
               Calidad que cuida.<br /><span className="text-duffy-plum">Innovación que impulsa.</span>
-            </h2>
+            </p>
             <p className="mt-5 text-lg leading-relaxed text-foreground">
               Somos Zanhang, una compañía argentina que desarrolla y fabrica productos de higiene descartable para acompañar a las personas en cada etapa de la vida.
             </p>
@@ -42,18 +43,24 @@ export function CompanySection() {
               <figcaption className="mt-3 text-xs font-semibold text-foreground/70">Nuestra planta · Pilar, Buenos Aires</figcaption>
             </figure>
             <div className="pt-10 sm:pt-16">
-              <img src={facade.url} alt="Fachada y entrada de la fábrica Zanhang" className="aspect-[4/5] w-full rounded-[28px] object-cover" loading="lazy" />
-              <p className="mt-5 font-script text-3xl leading-tight text-duffy-plum">Industria argentina.<br />Cuidado para todo el país.</p>
+              <img src={facade.url} alt="Fachada y entrada de la fábrica Zanhang" className="aspect-[4/3] w-full rounded-[28px] object-cover" loading="lazy" />
+              <p className="mt-5 font-script text-2xl leading-tight text-duffy-plum sm:text-3xl">Industria argentina.<br />Cuidado para todo el país.</p>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
+    <section id="capacidad-industrial" aria-labelledby="capacity-title" className="scroll-mt-24 bg-promise-soft text-card-foreground">
+      <div className="mx-auto max-w-7xl px-6 pb-7 pt-12 lg:px-12 lg:pt-16">
+        <p className="font-script text-3xl text-duffy-plum">el cuidado empieza acá</p>
+        <h2 id="capacity-title" className="mt-2 font-display text-4xl font-black sm:text-5xl">Nuestra capacidad industrial</h2>
+      </div>
       <div className="bg-duffy-plum">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-6 py-8 lg:grid-cols-4 lg:px-12">
           {metrics.map((metric) => (
             <div key={metric.label} className="rounded-[24px] bg-card p-5 text-duffy-plum sm:p-6">
-              <dd className="flex flex-wrap items-baseline gap-x-2 font-display">
+              <dd className="flex min-h-16 flex-wrap content-start items-baseline gap-x-2 font-display sm:min-h-14">
                 <span className="text-4xl font-black">{metric.value}</span><span className="text-base font-bold">{metric.unit}</span>
               </dd>
               <dt className="mt-2 text-sm font-semibold leading-snug">{metric.label}</dt>
@@ -65,8 +72,7 @@ export function CompanySection() {
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-16">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="font-script text-3xl text-duffy-plum">el cuidado empieza acá</p>
-            <h3 className="mt-2 font-display text-3xl font-black sm:text-4xl">Capacidad industrial,<br />compromiso en cada etapa.</h3>
+            <h3 className="font-display text-3xl font-black sm:text-4xl">Producción local.<br />Compromiso en cada etapa.</h3>
             <p className="mt-4 leading-relaxed text-foreground/80">Producimos localmente con equipamiento de última generación y procesos eficientes que garantizan calidad, trazabilidad y continuidad de producción y abastecimiento.</p>
             <ul className="mt-6 space-y-4">
               {[
@@ -86,7 +92,7 @@ export function CompanySection() {
               <img src={production.url} alt="Líneas automatizadas de producción de Zanhang" className="aspect-[4/3] w-full rounded-[24px] object-cover" loading="lazy" />
               <figcaption className="mt-3 text-xs font-semibold text-foreground/70">Tecnología en cada proceso</figcaption>
             </figure>
-            <figure className="sm:mt-10">
+            <figure>
               <img src={interior.url} alt="Equipamiento y maquinaria en el interior de la planta industrial" className="aspect-[4/3] w-full rounded-[24px] object-cover" loading="lazy" />
               <figcaption className="mt-3 text-xs font-semibold text-foreground/70">Producción local, alcance nacional</figcaption>
             </figure>
@@ -100,5 +106,6 @@ export function CompanySection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
